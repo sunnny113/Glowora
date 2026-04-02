@@ -1,5 +1,6 @@
 import { Instagram, Send, Sparkles } from "lucide-react";
 
+import { brandLinks, externalLinkProps } from "../lib/brand";
 import { BrandMark } from "./BrandMark";
 
 export function Footer() {
@@ -9,21 +10,27 @@ export function Footer() {
         <div>
           <BrandMark />
           <p className="mt-4 max-w-xl text-sm leading-7 text-mauveInk/70">
-            Glowora curates beauty deals that feel feminine, polished, and affordable across skincare, makeup, and haircare.
+            Glowora Luxe curates beauty deals that feel feminine, polished, and premium across skincare, makeup, and haircare.
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <span className="rounded-full bg-white/80 px-4 py-3 text-sm font-semibold text-mauveInk">
+          <a
+            {...externalLinkProps(brandLinks.instagram)}
+            className="rounded-full bg-white/80 px-4 py-3 text-sm font-semibold text-mauveInk transition hover:-translate-y-0.5 hover:text-roseGold"
+          >
             <Instagram className="mr-2 inline h-4 w-4 text-roseGold" />
-            Instagram automation ready
-          </span>
-          <span className="rounded-full bg-white/80 px-4 py-3 text-sm font-semibold text-mauveInk">
+            Follow the brand
+          </a>
+          <a
+            {...externalLinkProps(brandLinks.telegram)}
+            className="rounded-full bg-white/80 px-4 py-3 text-sm font-semibold text-mauveInk transition hover:-translate-y-0.5 hover:text-roseGold"
+          >
             <Send className="mr-2 inline h-4 w-4 text-roseGold" />
-            Telegram deal delivery
-          </span>
+            Join deal alerts
+          </a>
           <span className="rounded-full bg-white/80 px-4 py-3 text-sm font-semibold text-mauveInk">
             <Sparkles className="mr-2 inline h-4 w-4 text-roseGold" />
-            Built for affiliate revenue
+            Styled to convert
           </span>
         </div>
       </div>

@@ -1,9 +1,9 @@
-# Glowora Brand Pack
+# Glowora Luxe Brand Pack
 
-- Name: `Glowora`
+- Name: `Glowora Luxe`
 - Tagline: `Glow Better, Spend Smarter ✨`
 - Primary colors: `#FFC0CB`, `#FFB6C1`, `#C68B7B`, `#FFF7FB`
-- Tone: feminine, elegant, modern, premium but affordable
+- Tone: feminine, elegant, modern, premium beauty brand
 
 Files:
 

@@ -1,11 +1,11 @@
-# Glowora
+# Glowora Luxe
 
-Glowora is a beauty-focused affiliate marketing system for India that combines:
+Glowora Luxe is a beauty-focused affiliate marketing system for India that combines:
 
 - a FastAPI backend for multi-source product ingestion and `/products` delivery
 - a scheduler-driven automation worker for Telegram and Instagram posting
-- a premium React + Tailwind storefront with Glowora branding
-- a reusable brand pack with SVG, PNG, and favicon logo assets
+- a premium React + Tailwind storefront with Glowora Luxe branding
+- a reusable Luxe brand pack with SVG, PNG, and favicon logo assets
 
 ## Stack
 
@@ -43,19 +43,20 @@ scripts/
 
 ## Key Environment Variables
 
-- `DATABASE_PATH`: local SQLite path
+- `DATABASE_PATH`: local SQLite path, defaulting to `backend/data/glowora-luxe.db`
 - `DATABASE_URL`: Postgres connection string for production deployments
 - `RUN_SCHEDULER`: keep `false` for the API service and use the dedicated worker in production
 - `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHANNEL_ID`: enable Telegram posting
 - `INSTAGRAM_USERNAME` and `INSTAGRAM_PASSWORD`: enable Instagram posting
-- `UNSPLASH_ACCESS_KEY`: optional hero image search key for the frontend and backend branding flows
+- `UNSPLASH_ACCESS_KEY`: optional hero image search key
+- `VITE_TELEGRAM_URL` and `VITE_INSTAGRAM_URL`: optional social CTA links shown on the frontend
 
 ## Render Deployment
 
 1. Push this repository to GitHub.
 2. In Render, create a new Blueprint and point it at the repository root so it uses [`render.yaml`](/Users/sumit/Documents/Glowora/render.yaml).
 3. During Blueprint creation, provide the prompted social/API secrets.
-4. Let Render create three services: `glowora-api`, `glowora-worker`, and `glowora-web`, plus the shared Postgres database.
+4. Let Render create `glowora-luxe-api`, `glowora-luxe-worker`, and `glowora-luxe-web`, plus the shared Postgres database.
 5. After the first deploy, confirm the API health endpoint at `/health` and the storefront root path.
 6. In the Render dashboard, verify Telegram and Instagram secrets are present on the API service; the worker reads them from that service.
 

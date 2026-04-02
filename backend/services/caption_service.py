@@ -8,11 +8,11 @@ from backend.models import AffiliateProduct
 CATEGORY_COPY = {
     "skincare": {
         "hooks": [
-            "Clear, hydrated skin starts here",
+            "Get clear glowing skin fast",
             "Glow game on with this skincare favorite",
             "Your everyday radiance ritual just got better",
         ],
-        "best_for": ["glow", "hydration", "daily barrier care", "acne-prone skin"],
+        "best_for": ["glowing skin", "hydration", "daily barrier care", "acne-prone skin"],
         "hashtags": ["#skincare", "#glowingskin", "#beautydeals"],
     },
     "makeup": {
@@ -21,7 +21,7 @@ CATEGORY_COPY = {
             "Makeup lovers, this one is worth the cart space",
             "Beauty shelf energy on a budget",
         ],
-        "best_for": ["office glam", "weekend looks", "long wear days", "content-ready makeup"],
+        "best_for": ["daily glam", "weekend looks", "long wear days", "content-ready makeup"],
         "hashtags": ["#makeuplove", "#beautyfinds", "#viralbeauty"],
     },
     "haircare": {
@@ -40,7 +40,7 @@ CATEGORY_COPY = {
             "A smart beauty buy that still feels luxe",
         ],
         "best_for": ["daily use", "smart savings", "starter routines", "giftable picks"],
-        "hashtags": ["#budgetbeauty", "#beautydeals", "#glowora"],
+        "hashtags": ["#budgetbeauty", "#beautydeals", "#gloworaluxe"],
     },
 }
 
@@ -50,15 +50,15 @@ class CaptionService:
         profile = CATEGORY_COPY.get(product.category, CATEGORY_COPY["budget"])
         hook = random.choice(profile["hooks"])
         best_for = ", ".join(product.benefits[:2]) if product.benefits else random.choice(profile["best_for"])
-        hashtags = " ".join(dict.fromkeys(["#glowora", "#indiafinds", *profile["hashtags"]]))
+        hashtags = " ".join(dict.fromkeys(["#gloworaluxe", "#indiafinds", *profile["hashtags"]]))
 
         base = (
-            f"✨ {hook}!\n\n"
-            f"🔥 {product.title}\n"
-            f"💰 Only {product.price_label}\n"
-            f"✅ Best for {best_for}\n"
-            f"🛍️ Source: {product.source.title()}\n\n"
-            f"👉 Buy Now: {product.affiliate_link}\n\n"
+            f"\u2728 {hook}!\n\n"
+            f"\U0001F525 {product.title}\n"
+            f"\U0001F4B0 Only {product.price_label}\n"
+            f"\u2705 Best for {best_for}\n"
+            f"\U0001F6CD\uFE0F Source: {product.source.title()}\n\n"
+            f"\U0001F449 Buy Now: {product.affiliate_link}\n\n"
             f"{hashtags}"
         )
 

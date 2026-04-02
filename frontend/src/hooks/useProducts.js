@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 
+import { BRAND_NAME, BRAND_TAGLINE } from "../lib/brand";
+
 const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
 export function useProducts(category = "all") {
   const [data, setData] = useState({
-    brand: { name: "Glowora", tagline: "Glow Better, Spend Smarter ✨" },
+    brand: { name: BRAND_NAME, tagline: BRAND_TAGLINE },
     categories: [],
     featured: [],
     products: [],

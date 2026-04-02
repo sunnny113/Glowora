@@ -1,1 +1,1 @@
-"""Affiliate source adapters for Glowora."""
+"""Affiliate source adapters for Glowora Luxe."""

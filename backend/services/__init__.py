@@ -1,1 +1,1 @@
-"""Service layer for Glowora."""
+"""Service layer for Glowora Luxe."""

@@ -113,6 +113,22 @@ class StorageService:
             )
             connection.commit()
 
+    def replace_catalog(self, products: list[AffiliateProduct]) -> None:
+        if not products:
+            return
+
+        self.upsert_products(products)
+        current_ids = [product.id for product in products]
+        placeholders = ", ".join(["%s" if self.is_postgres else "?"] * len(current_ids))
+
+        with self._connect() as connection:
+            cursor = connection.cursor()
+            cursor.execute(
+                f"DELETE FROM products WHERE id NOT IN ({placeholders})",
+                current_ids,
+            )
+            connection.commit()
+
     def list_products(self, category: str | None = None, limit: int = 24) -> list[AffiliateProduct]:
         query = """
             SELECT * FROM products

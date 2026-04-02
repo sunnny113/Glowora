@@ -9,4 +9,5 @@ backend/data/*.sqlite3
 backend/data/instagram-session.json
 frontend/node_modules/
 frontend/dist/
+.vscode/
 *.log

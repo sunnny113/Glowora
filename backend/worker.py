@@ -33,7 +33,7 @@ def main() -> None:
 
     catalog.refresh_catalog()
     scheduler.start()
-    logging.getLogger(__name__).info("Glowora worker started")
+    logging.getLogger(__name__).info("Glowora Luxe worker started")
     threading.Event().wait()
 
 

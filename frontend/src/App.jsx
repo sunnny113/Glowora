@@ -1,12 +1,15 @@
 import { useState } from "react";
 
 import { CategoryPills } from "./components/CategoryPills";
+import { CommunityProof } from "./components/CommunityProof";
 import { CountdownBanner } from "./components/CountdownBanner";
 import { Footer } from "./components/Footer";
 import { Hero } from "./components/Hero";
 import { Navbar } from "./components/Navbar";
 import { ProductGrid } from "./components/ProductGrid";
+import { StickyCTA } from "./components/StickyCTA";
 import { TrendingStrip } from "./components/TrendingStrip";
+import { ViralTicker } from "./components/ViralTicker";
 import { useHeroImage } from "./hooks/useHeroImage";
 import { useProducts } from "./hooks/useProducts";
 
@@ -25,8 +28,10 @@ export default function App() {
 
       <div className="relative">
         <Navbar />
+        <ViralTicker />
         <Hero heroImage={heroImage} stats={data.stats} />
         <CountdownBanner />
+        <CommunityProof />
         <CategoryPills
           categories={data.categories}
           activeCategory={activeCategory}
@@ -35,6 +40,7 @@ export default function App() {
         <TrendingStrip products={data.featured} />
         <ProductGrid loading={loading} error={error} products={data.products} />
         <Footer />
+        <StickyCTA />
       </div>
     </div>
   );

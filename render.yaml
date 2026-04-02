@@ -1,9 +1,9 @@
 databases:
-  - name: glowora-db
+  - name: glowora-luxe-db
 
 services:
   - type: web
-    name: glowora-api
+    name: glowora-luxe-api
     runtime: python
     rootDir: .
     buildCommand: pip install -r requirements.txt
@@ -18,12 +18,12 @@ services:
         value: "false"
       - key: FRONTEND_HOST
         fromService:
-          name: glowora-web
+          name: glowora-luxe-web
           type: web
           property: host
       - key: DATABASE_URL
         fromDatabase:
-          name: glowora-db
+          name: glowora-luxe-db
           property: connectionString
       - key: ADMIN_API_KEY
         generateValue: true
@@ -39,7 +39,7 @@ services:
         sync: false
 
   - type: worker
-    name: glowora-worker
+    name: glowora-luxe-worker
     runtime: python
     rootDir: .
     buildCommand: pip install -r requirements.txt
@@ -51,31 +51,31 @@ services:
         value: production
       - key: DATABASE_URL
         fromDatabase:
-          name: glowora-db
+          name: glowora-luxe-db
           property: connectionString
       - key: TELEGRAM_BOT_TOKEN
         fromService:
-          name: glowora-api
+          name: glowora-luxe-api
           type: web
           envVarKey: TELEGRAM_BOT_TOKEN
       - key: TELEGRAM_CHANNEL_ID
         fromService:
-          name: glowora-api
+          name: glowora-luxe-api
           type: web
           envVarKey: TELEGRAM_CHANNEL_ID
       - key: INSTAGRAM_USERNAME
         fromService:
-          name: glowora-api
+          name: glowora-luxe-api
           type: web
           envVarKey: INSTAGRAM_USERNAME
       - key: INSTAGRAM_PASSWORD
         fromService:
-          name: glowora-api
+          name: glowora-luxe-api
           type: web
           envVarKey: INSTAGRAM_PASSWORD
 
   - type: web
-    name: glowora-web
+    name: glowora-luxe-web
     runtime: static
     rootDir: frontend
     buildCommand: npm install && VITE_API_URL=https://$API_HOST npm run build
@@ -89,6 +89,10 @@ services:
         value: 22.22.0
       - key: API_HOST
         fromService:
-          name: glowora-api
+          name: glowora-luxe-api
           type: web
           property: host
+      - key: VITE_TELEGRAM_URL
+        sync: false
+      - key: VITE_INSTAGRAM_URL
+        sync: false

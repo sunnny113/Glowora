@@ -24,19 +24,19 @@ def _csv_list(value: str, default: list[str]) -> list[str]:
 
 @dataclass(slots=True)
 class Settings:
-    app_name: str = os.getenv("APP_NAME", "Glowora Affiliate Engine")
+    app_name: str = os.getenv("APP_NAME", "Glowora Luxe Affiliate Engine")
     app_env: str = os.getenv("APP_ENV", "development")
     api_host: str = os.getenv("BACKEND_HOST", "0.0.0.0")
     api_port: int = int(os.getenv("BACKEND_PORT", "8000"))
     database_url: str = os.getenv("DATABASE_URL", "").strip()
-    database_path: Path = Path(os.getenv("DATABASE_PATH", DATA_DIR / "glowora.db"))
+    database_path: Path = Path(os.getenv("DATABASE_PATH", DATA_DIR / "glowora-luxe.db"))
     allowed_origins: list[str] = None  # type: ignore[assignment]
     run_scheduler: bool = os.getenv("RUN_SCHEDULER", "true").lower() == "true"
     scheduler_timezone: str = os.getenv("SCHEDULER_TIMEZONE", "Asia/Kolkata")
     product_refresh_hours: int = int(os.getenv("PRODUCT_REFRESH_HOURS", "6"))
     post_interval_minutes: int = int(os.getenv("POST_INTERVAL_MINUTES", "60"))
     post_jitter_seconds: int = int(os.getenv("POST_JITTER_SECONDS", "3600"))
-    admin_api_key: str = os.getenv("ADMIN_API_KEY", "glowora-local-admin")
+    admin_api_key: str = os.getenv("ADMIN_API_KEY", "glowora-luxe-local-admin")
     beauty_keywords: list[str] = None  # type: ignore[assignment]
     telegram_bot_token: str = os.getenv("TELEGRAM_BOT_TOKEN", "")
     telegram_channel_id: str = os.getenv("TELEGRAM_CHANNEL_ID", "")

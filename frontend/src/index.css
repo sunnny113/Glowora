@@ -29,6 +29,7 @@ body {
   margin: 0;
   min-height: 100vh;
   background-attachment: fixed;
+  padding-bottom: 108px;
 }
 
 a {
@@ -54,4 +55,22 @@ a {
 
 .text-balance {
   text-wrap: balance;
+}
+
+.ticker-mask {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.ticker-track {
+  animation: ticker-scroll 26s linear infinite;
+}
+
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
 }

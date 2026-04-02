@@ -33,7 +33,7 @@ class CatalogService:
                 source_totals[product.source] = source_totals.get(product.source, 0) + 1
 
         random.shuffle(products)
-        self.storage.upsert_products(products)
+        self.storage.replace_catalog(products)
         return {"stored": len(products), "sources": source_totals, "updated_at": self.storage.last_updated_at()}
 
     def build_feed(self, category: str | None = None, limit: int = 24) -> dict:
@@ -43,8 +43,8 @@ class CatalogService:
         updated_at = self.storage.last_updated_at()
         return {
             "brand": {
-                "name": "Glowora",
-                "tagline": "Glow Better, Spend Smarter ✨",
+                "name": "Glowora Luxe",
+                "tagline": "Glow Better, Spend Smarter \u2728",
             },
             "categories": categories,
             "featured": featured,

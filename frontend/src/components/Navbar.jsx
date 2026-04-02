@@ -1,5 +1,6 @@
 import { ArrowRight, Instagram, Send } from "lucide-react";
 
+import { brandLinks, externalLinkProps } from "../lib/brand";
 import { BrandMark } from "./BrandMark";
 
 export function Navbar() {
@@ -19,19 +20,25 @@ export function Navbar() {
           </a>
         </div>
         <div className="flex items-center gap-2">
-          <span className="hidden rounded-full bg-white/70 px-3 py-2 text-xs font-semibold text-mauveInk md:inline-flex">
-            <Instagram className="mr-2 h-4 w-4 text-roseGold" />
-            Insta-ready
-          </span>
-          <span className="hidden rounded-full bg-white/70 px-3 py-2 text-xs font-semibold text-mauveInk lg:inline-flex">
-            <Send className="mr-2 h-4 w-4 text-roseGold" />
-            Telegram drops
-          </span>
           <a
-            href="#deals"
+            {...externalLinkProps(brandLinks.instagram)}
+            className="hidden rounded-full bg-white/70 px-3 py-2 text-xs font-semibold text-mauveInk transition hover:-translate-y-0.5 hover:text-roseGold md:inline-flex"
+          >
+            <Instagram className="mr-2 h-4 w-4 text-roseGold" />
+            Viral on social
+          </a>
+          <a
+            {...externalLinkProps(brandLinks.telegram)}
+            className="hidden rounded-full bg-white/70 px-3 py-2 text-xs font-semibold text-mauveInk transition hover:-translate-y-0.5 hover:text-roseGold lg:inline-flex"
+          >
+            <Send className="mr-2 h-4 w-4 text-roseGold" />
+            Join alerts
+          </a>
+          <a
+            href="#trending"
             className="inline-flex items-center gap-2 rounded-full bg-mauveInk px-4 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-roseGold"
           >
-            Shop Picks
+            Shop Viral Picks
             <ArrowRight className="h-4 w-4" />
           </a>
         </div>

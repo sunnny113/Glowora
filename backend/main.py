@@ -40,8 +40,7 @@ def _require_admin(x_admin_key: str | None) -> None:
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     storage.initialize()
-    if storage.total_products() == 0:
-        catalog.refresh_catalog()
+    catalog.refresh_catalog()
     if settings.run_scheduler:
         scheduler.start()
     yield
@@ -49,8 +48,8 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(
-    title="Glowora Affiliate API",
-    description="Beauty affiliate automation engine for Glowora.",
+    title="Glowora Luxe Affiliate API",
+    description="Beauty affiliate automation engine for Glowora Luxe.",
     version="1.0.0",
     lifespan=lifespan,
 )
@@ -66,8 +65,8 @@ app.add_middleware(
 @app.get("/")
 def root() -> dict:
     return {
-        "name": "Glowora Affiliate API",
-        "tagline": "Glow Better, Spend Smarter ✨",
+        "name": "Glowora Luxe Affiliate API",
+        "tagline": "Glow Better, Spend Smarter \u2728",
         "docs": "/docs",
     }
 
@@ -88,8 +87,6 @@ def products(
     category: str | None = Query(default=None, description="Filter by category"),
     limit: int = Query(default=24, ge=1, le=60),
 ) -> dict:
-    if storage.total_products() == 0:
-        catalog.refresh_catalog()
     return catalog.build_feed(category=category, limit=limit)
 
 

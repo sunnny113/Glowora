@@ -1,1 +1,1 @@
-"""Glowora backend package."""
+"""Glowora Luxe backend package."""
