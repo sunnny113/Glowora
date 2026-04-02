@@ -1,0 +1,12 @@
+.env
+.env.local
+.venv/
+venv/
+__pycache__/
+*.pyc
+backend/data/*.db
+backend/data/*.sqlite3
+backend/data/instagram-session.json
+frontend/node_modules/
+frontend/dist/
+*.log

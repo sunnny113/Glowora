@@ -1,0 +1,94 @@
+databases:
+  - name: glowora-db
+
+services:
+  - type: web
+    name: glowora-api
+    runtime: python
+    rootDir: .
+    buildCommand: pip install -r requirements.txt
+    startCommand: ALLOWED_ORIGINS=https://$FRONTEND_HOST python -m uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: APP_ENV
+        value: production
+      - key: RUN_SCHEDULER
+        value: "false"
+      - key: FRONTEND_HOST
+        fromService:
+          name: glowora-web
+          type: web
+          property: host
+      - key: DATABASE_URL
+        fromDatabase:
+          name: glowora-db
+          property: connectionString
+      - key: ADMIN_API_KEY
+        generateValue: true
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHANNEL_ID
+        sync: false
+      - key: INSTAGRAM_USERNAME
+        sync: false
+      - key: INSTAGRAM_PASSWORD
+        sync: false
+      - key: UNSPLASH_ACCESS_KEY
+        sync: false
+
+  - type: worker
+    name: glowora-worker
+    runtime: python
+    rootDir: .
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m backend.worker
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: glowora-db
+          property: connectionString
+      - key: TELEGRAM_BOT_TOKEN
+        fromService:
+          name: glowora-api
+          type: web
+          envVarKey: TELEGRAM_BOT_TOKEN
+      - key: TELEGRAM_CHANNEL_ID
+        fromService:
+          name: glowora-api
+          type: web
+          envVarKey: TELEGRAM_CHANNEL_ID
+      - key: INSTAGRAM_USERNAME
+        fromService:
+          name: glowora-api
+          type: web
+          envVarKey: INSTAGRAM_USERNAME
+      - key: INSTAGRAM_PASSWORD
+        fromService:
+          name: glowora-api
+          type: web
+          envVarKey: INSTAGRAM_PASSWORD
+
+  - type: web
+    name: glowora-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && VITE_API_URL=https://$API_HOST npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.0
+      - key: API_HOST
+        fromService:
+          name: glowora-api
+          type: web
+          property: host

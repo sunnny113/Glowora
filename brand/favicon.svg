@@ -1,0 +1,19 @@
+<svg width="256" height="256" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="favGradient" x1="25" y1="20" x2="160" y2="160" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE3EB"/>
+      <stop offset="0.45" stop-color="#FFC0CB"/>
+      <stop offset="1" stop-color="#C68B7B"/>
+    </linearGradient>
+    <radialGradient id="favLight" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(70 45) rotate(58.5) scale(124.907 135.139)">
+      <stop stop-color="white" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="22" y="22" width="136" height="136" rx="44" fill="url(#favGradient)"/>
+  <rect x="22" y="22" width="136" height="136" rx="44" fill="url(#favLight)"/>
+  <path d="M103.514 59.1C92.156 50.324 73.7 52.502 64.982 64.43C55.578 77.3 58.98 95.818 71.626 105.33C82.612 113.594 98.066 112.988 108.436 103.682" stroke="#FFF9FB" stroke-width="11" stroke-linecap="round"/>
+  <path d="M111.951 83.585H86.408C81.798 83.585 78.061 87.323 78.061 91.933V92.025C78.061 96.635 81.798 100.373 86.408 100.373H98.335" stroke="#714C58" stroke-width="10" stroke-linecap="round"/>
+  <path d="M113.531 47.536L116.366 56.405L125.144 59.238L116.366 62.069L113.531 70.938L110.697 62.069L101.918 59.238L110.697 56.405L113.531 47.536Z" fill="#FFF8FB"/>
+  <path d="M134.438 77.962L136.092 83.135L141.208 84.787L136.092 86.438L134.438 91.612L132.786 86.438L127.67 84.787L132.786 83.135L134.438 77.962Z" fill="#FFF4F8"/>
+</svg>

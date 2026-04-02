@@ -1,0 +1,57 @@
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/cormorant-garamond/700.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #4f3b4b;
+  background:
+    radial-gradient(circle at top left, rgba(255, 192, 203, 0.7), transparent 28%),
+    radial-gradient(circle at 90% 20%, rgba(245, 239, 255, 0.95), transparent 32%),
+    linear-gradient(180deg, #fffafd 0%, #fff4f8 55%, #ffffff 100%);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-attachment: fixed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(255, 192, 203, 0.45);
+}
+
+.glass-panel {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(255, 245, 248, 0.7));
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(18px);
+}
+
+.soft-card {
+  box-shadow:
+    16px 16px 38px rgba(215, 184, 198, 0.32),
+    -14px -14px 24px rgba(255, 255, 255, 0.85);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
